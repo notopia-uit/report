@@ -26,7 +26,7 @@ return {
     lazy = false,
     config = function()
       vim.api.nvim_create_autocmd("FileType", {
-        pattern = "typst",
+        pattern = { "typst", "markdown" },
         command = "setlocal spell spelllang=vi,en spellfile+=./src/assets/spell/vi.utf-8.add",
       })
     end,
