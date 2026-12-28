@@ -1,33 +1,7 @@
-// source: https://github.com/maucejo/elsearticle/blob/main/src/els-environment.typ
+// Nguồn: https://github.com/maucejo/elsearticle/blob/main/src/els-environment.typ
 
-// appendix(body): wraps all appendix content and applies appendix-specific
-// heading numbering, figure counters, and equation numbering so they are
-// visually and logically distinct from the main chapter content.
-//
-// Heading numbering scheme:
-//   level 1 — suppressed (the enclosing block acts as the implicit root)
-//   level 2 — single letter "A", "B", … (one letter per appendix section)
-//   level 3 — "A.1", "A.2", … (sub-sections within a lettered appendix)
-//   level 4 — "A.1.1", "A.1.2", … (sub-sub-sections)
-//   level 5+ — suppressed (no number shown)
-//
-// Heading counter is reset to 0 on entry so appendix letters start at "A"
-// regardless of how many chapters precede it.
-//
-// Figure counters (image, table, raw) are reset to 0 on entry and again at
-// the start of each level-2 heading so figures are numbered per appendix
-// section (e.g. "A.1", "A.2", "B.1", …).
-//
-// Level-2 heading render rule:
-//   - Page-breaks before every appendix except the first (idx > 1).
-//   - Rendered as bold 14 pt text in the form "Phụ lục A. TITLE" (uppercased).
-//   - Figure counters are reset here so per-appendix figure numbering works.
-//
-// Equation numbering: "(A.1a)", "(A.2a)", … — letter from the current
-// appendix, sequential number within that appendix, then the equation index.
-//
-// Figure numbering: "A.1", "A.2", … — letter with dot then sequential counter.
 #let appendix(body) = {
+  // Chỉ đánh số tiêu đề cấp 2–4 theo mẫu A, A.1, A.1.1.
   set heading(
     numbering: (..nums) => {
       let n = nums.pos()
@@ -45,6 +19,7 @@
     },
     supplement: [Phụ lục],
   )
+  // Bắt đầu lại từ A và không mang số hình, bảng, mã nguồn từ chương cuối sang.
   counter(heading).update(0)
   counter(figure.where(kind: image)).update(0)
   counter(figure.where(kind: table)).update(0)
@@ -54,6 +29,7 @@
     let idx = counter(heading).get().at(1)
     if idx > 1 { pagebreak() }
 
+    // Đánh số hình, bảng và mã nguồn từ 1 trong từng phụ lục.
     counter(figure.where(kind: image)).update(0)
     counter(figure.where(kind: table)).update(0)
     counter(figure.where(kind: raw)).update(0)

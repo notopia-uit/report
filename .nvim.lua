@@ -12,9 +12,6 @@ vim.lsp.config.tinymist = {
       refresh = "onSave",
     },
     formatterMode = "disable",
-    formatterProseWrap = true,
-    formatterPrintWidth = 80,
-    formatterIndentSize = 4,
   },
 }
 

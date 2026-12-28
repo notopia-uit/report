@@ -104,6 +104,6 @@ Dự án áp dụng các công nghệ hiện đại:
 #import "../lib/metadata.typ": project-metadata
 
 Dự án đã đạt được mục tiêu đề ra và mang lại nhiều bài học quý giá cho nhóm phát
-triển. Hệ thống "#project-metadata.vietnamese-name-description" không chỉ là sản
+triển. Hệ thống "#project-metadata.vietnamese-report-title" không chỉ là sản
 phẩm hoàn chỉnh mà còn là nền tảng để tiếp tục nghiên cứu và phát triển trong
 tương lai.

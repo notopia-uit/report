@@ -20,7 +20,7 @@
 ]
 
 Đề tài tập trung nghiên cứu và xây dựng
-"#project-metadata.vietnamese-name-description", với mục đích giúp người dùng
+"#project-metadata.vietnamese-report-title", với mục đích giúp người dùng
 quản lý tri thức cá nhân trên một nền tảng web trực quan, cộng tác theo thời
 gian thực. Đề tài không hướng đến việc giải quyết các nhược điểm của các nền
 tảng sẵn có trên thị trường, mà thay vào đó tập trung nghiên cứu kiến trúc,
