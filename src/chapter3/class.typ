@@ -1,10 +1,7 @@
 == Sơ đồ lớp (Class Diagram)
 
-Dưới đây là sơ đồ lớp cho các service trong hệ thống, bao gồm `note` service và
-`document` service, không bao gồm `authorization` service vì tính đặc thù của
-service không thể biểu diễn một cách dễ dàng, và `search-worker` vì xử lý dữ
-liệu không phức tạp. Sơ đồ lớp giúp minh họa cấu trúc của các lớp, các thuộc
-tính và phương thức của chúng, cũng như mối quan hệ giữa các lớp.
+Các sơ đồ dưới đây trình bày một số lớp và mối quan hệ chính của các dịch vụ
+`note`, `document`, `ai` và `billing`.
 
 === Sơ đồ lớp cho note service
 
@@ -50,3 +47,34 @@ Sơ đồ tinh gọn cho `document` service, bao gồm các thực thể, servic
 tượng liên quan. Ở thiết kế này không bao gồm repository vì đã được TypeORM
 abstract đi, tức, service sẽ trực tiếp gọi các phương thức của TypeORM để truy
 cập dữ liệu.
+
+=== Sơ đồ lớp cho ai service
+
+Sơ đồ trình bày quá trình điều phối, quản lý phiên và các thực thể lưu trữ. Các
+phương thức và thuộc tính được chọn lọc từ mã nguồn, không liệt kê đầy đủ. Màu
+sắc phân biệt các loại thành phần như controller, service, thực thể, enum và
+kiểu dữ liệu của yêu cầu, phản hồi.
+
+#figure(
+  image("../assets/sync-diagrams/class-diagram-ai.svg"),
+  caption: [Sơ đồ lớp của `ai` service],
+)
+
+`AiController` chuyển yêu cầu tới `AiService`; service này phối hợp kiểm tra
+quyền, hạn mức, tìm kiếm và quản lý lượt chạy.
+
+`SessionsService` và `SessionRunsService` sử dụng `DataSource` và
+`EntityManager` của TypeORM để thao tác dữ liệu, không có lớp repository riêng.
+
+Mỗi tin nhắn thuộc một lượt chạy trong cùng phiên; quan hệ trong hình thể hiện
+khóa ngoại, không hàm ý thuộc tính quan hệ được khai báo trên các lớp thực thể.
+
+=== Sơ đồ lớp cho billing service
+
+Tầng domain mô hình hóa tài khoản thanh toán, đăng ký, giá và chính sách. Đăng
+ký tham chiếu giá và quản lý các khoản hoàn tiền liên quan.
+
+#figure(
+  image("../assets/sync-diagrams/class-diagram-billing-domain.svg"),
+  caption: [Sơ đồ lớp domain của `billing` service],
+)

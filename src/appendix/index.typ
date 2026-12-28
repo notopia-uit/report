@@ -8,7 +8,7 @@
 
 #include "./casbin.typ"
 
-#include "./healthcheck.typ"
+// #include "./healthcheck.typ"
 
 // #include "./sqlc.typ"
 

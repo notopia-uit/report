@@ -1,34 +1,38 @@
+---
+config:
+  theme: neutral
+---
 sequenceDiagram
     autonumber
+    actor U as Người dùng
+    participant H as Hocuspocus
+    participant D as Document
+    participant B as Billing
+    participant K as Message Broker
+    participant N as Note
+    participant W as Search Worker
+    participant S as Meilisearch
 
-    actor U as User
-    participant DS as Document Service
-    participant MB as Message Broker
-    participant NS as Note Service
-    participant SW as Search Worker
-    participant SS as Search Service
-
-    U->>+DS: CommitDocument
-    DS->>+DS: Create Document revision
-    par Response
-        DS-->>-U: Ok
-    and Publish integration DocumentCommittedEvent
-        DS-)MB: Publish integration DocumentCommittedEvent
+    alt Commit thủ công
+        U->>D: Yêu cầu commit
+        D->>D: Kiểm tra quyền ghi
+        D->>H: Flush nội dung đang chờ lưu
+    else Auto-commit sau khi lưu
+        H->>D: Nội dung đã được lưu
+        D->>B: Kiểm tra quyền lợi auto-commit
+        B-->>D: Quyền lợi và khoảng tối thiểu
+    else Sweeper
+        D->>D: Chọn tài liệu đã sửa và đủ thời gian idle
+        D->>B: Kiểm tra quyền lợi auto-commit
+        B-->>D: Quyền lợi
     end
-    par Note service update note
-        loop Not processed integration DocumentCommittedEvent
-            MB-)NS: Receive DocumentCommittedEvent
-        end
-        NS->>NS: Update note size, tags
-    and Search service update note index
-        loop Not processed integration DocumentCommittedEvent
-            MB-)SW: Receive DocumentCommittedEvent
-        end
-        SW->>SW: Convert to markdownContent, tags in form of NoteSearch
-        SW->>+SS: Index Note
-        par Ack
-            SS-->>-SW: Ok
-        and Indexing Note
-            SS->>+SS: Index Note
-        end
+    D->>D: Khóa tài liệu trong giao dịch và kiểm tra modified và hash
+    alt Có thay đổi đủ điều kiện
+        D->>D: Lưu revision và cập nhật trạng thái
+        D-)K: Phát DocumentCommittedEvent
+        K-)N: Cập nhật kích thước, thẻ và liên kết đi
+        K-)W: Xử lý nội dung và thẻ
+        W->>S: Cập nhật plainTextContent và thẻ
+    else Không có thay đổi hoặc chưa đủ điều kiện
+        D->>D: Không tạo revision
     end

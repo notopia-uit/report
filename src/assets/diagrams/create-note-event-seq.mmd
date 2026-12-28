@@ -1,0 +1,26 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    autonumber
+    participant DB as PostgreSQL / outbox
+    participant K as Redpanda
+    participant H as Xử lý sự kiện note
+    participant W as Search worker
+    participant S as Meilisearch
+    participant E as Event hub
+    actor C as Client khác
+
+    DB-)K: Forward domain event
+    par Cập nhật tìm kiếm
+        K-)H: Nhận sự kiện tạo ghi chú
+        H->>DB: Tra workspace của ghi chú
+        H-)K: Phát integration event nếu note còn tồn tại
+        K-)W: Nhận integration event
+        W->>S: Cập nhật chỉ mục và chờ tác vụ
+    and Thông báo thay đổi workspace
+        K-)H: Nhận sự kiện tạo ghi chú
+        H->>E: Gửi WorkspaceItemsUpdatedEvent
+        E--)C: Chuyển sự kiện qua SSE
+    end

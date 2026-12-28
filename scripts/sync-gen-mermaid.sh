@@ -17,7 +17,7 @@ find "$ROOT_DIR" -type f -name "*.mmd" | while read -r file; do
 		previous_hash=""
 	fi
 
-	if [[ "$current_hash" == "$previous_hash" ]]; then
+	if [[ -f "$svg" && "$current_hash" == "$previous_hash" ]]; then
 		echo "⏭️  Skipping unchanged: $file"
 		continue
 	fi

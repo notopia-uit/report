@@ -1,742 +1,144 @@
-#import "../lib/ui.typ": column, ui-figure, ui-table, ui-table-figure
+#import "../lib/ui.typ": ui-figure
 
 = Xây dựng ứng dụng <implementation>
 
-#emph[
-  Chương trình bày kết quả xây dựng Web App, bao gồm giao diện, các thành phần
-  giao diện, và mô tả chức năng của từng thành phần.
+#par(first-line-indent: 0pt)[
+  Chương trình bày các giao diện chính của ứng dụng, từ truy cập không gian làm
+  việc đến soạn thảo, trực quan hóa ghi chú và sử dụng trợ lý.
 ]
 
-== Landing page
+== Trang giới thiệu
+
+#par(first-line-indent: 0pt)[
+  Trang giới thiệu trình bày mục đích của Notopia và các đặc điểm chính như cộng
+  tác, đồng bộ và đồ thị tri thức. Thanh điều hướng dẫn đến thông tin tính năng,
+  gói dịch vụ và tài nguyên; nút bắt đầu đưa người dùng vào ứng dụng.
+]
+
+#ui-figure("../assets/ui/landing.png", [Giao diện trang giới thiệu])
+
+== Đăng nhập và chọn không gian làm việc
+
+#par(first-line-indent: 0pt)[
+  Màn hình đăng nhập cung cấp nút xác thực qua Authentik và liên kết đến điều
+  khoản sử dụng, chính sách riêng tư.
+]
+
+#ui-figure("../assets/ui/sign-in.png", [Giao diện đăng nhập])
+
+Sau khi đăng nhập, người dùng chọn không gian làm việc từ danh sách. Mỗi mục thể
+hiện tên, đường dẫn và vai trò; nút tạo không gian và menu thao tác nằm trên
+cùng màn hình.
+
+#ui-figure("../assets/ui/workspaces.png", [Giao diện chọn không gian làm việc])
+
+== Tổng quan không gian làm việc
+
+#par(first-line-indent: 0pt)[
+  Màn hình tổng quan hiển thị thông tin không gian làm việc và các lối tắt để
+  tạo ghi chú, mời thành viên, khám phá tính năng và mở cài đặt. Thanh bên gồm
+  tìm kiếm, cây thư mục và ghi chú, cùng các lối vào đồ thị và trợ lý.
+]
+
+Cây cho phép mở thư mục để duyệt nội dung và thực hiện các thao tác quản lý như
+đổi tên hoặc di chuyển theo quyền của người dùng.
 
 #ui-figure(
-  "../assets/ui/landing-page.png",
-  [Giao diện landing page],
+  "../assets/ui/workspace-home.png",
+  [Giao diện tổng quan không gian làm việc],
 )
 
-#ui-table-figure(
-  ui-table(
-    column(
-      [Thanh điều hướng],
-      [Header/Nav],
-      [Thanh điều hướng phía trên trong toàn bộ layout marketing. Chứa logo,
-        menu và nút GitHub],
-    ),
-    column(
-      [Logo ứng dụng],
-      [Link/Text],
-      [Chữ "Notopia" liên kết đến `/`, với nút `Icons.Github` ở bên phải],
-    ),
-    column(
-      [Menu điều hướng],
-      [Navigation Menu],
-      [`NavigationMenu` từ Shadcn với các mục: Features, Pricing, Resources. Mỗi
-        mục là `NavigationMenuTrigger`],
-    ),
-    column(
-      [Nút Icon GitHub],
-      [Icon Button],
-      [`Button` kiểu outline với SVG `Icons.Github`, đặt ở bên phải thanh điều
-        hướng],
-    ),
-    column(
-      [Phần Hero],
-      [Section],
-      [Bố cục Hero hai cột: cột trái chứa văn bản/CTA và cột phải chứa đồ thị
-        tri thức trực quan],
-    ),
-    column(
-      [Tiêu đề Hero],
-      [Text (h1)],
-      ["Connect every idea" -- tiêu đề lớn in đậm],
-    ),
-    column(
-      [Mô tả Hero],
-      [Text (p)],
-      ["Turn scattered notes into a shared universe..." -- giải thích giá trị
-        của Notopia],
-    ),
-    column(
-      [Ô nhập liên hệ],
-      [Input],
-      [Ô nhập dạng pill bo tròn với biểu tượng `CircleDashed` và `Inbox`,
-        placeholder "Contact us"],
-    ),
-    column(
-      [Nút Bắt đầu],
-      [Button/Link],
-      [CTA chính "Get Started" liên kết đến `/workspace`],
-    ),
-    column(
-      [Nút Tìm hiểu thêm],
-      [Button/Link],
-      [CTA phụ "Learn More" ],
-    ),
-    column(
-      [Thẻ trực quan hóa tri thức],
-      [Card],
-      [Thẻ gradient bên phải với tiêu đề "Visualize Your Knowledge" và các ô
-        tính năng],
-    ),
-    column(
-      [Lưới ô tính năng],
-      [2×2 Card Grid],
-      [Lưới 4 thẻ tính năng: Real-time / Instant Sync, Collaborative / Team
-        Workflow, Intelligent / Knowledge Graph, Secure / Privacy First],
-    ),
-    column(
-      [Chân trang],
-      [Footer],
-      [Chân trang dưới cùng với thương hiệu, mô tả, liên kết và chuyển đổi giao
-        diện],
-    ),
-    column(
-      [Thông tin thương hiệu],
-      [Text],
-      [Tên "Notopia" với mô tả "An open-source collaborative knowledge graph"],
-    ),
-    column(
-      [Liên kết chân trang],
-      [Text Group],
-      [Các liên kết nội tuyến được phân cách bởi `Separator`: Blog, Docs,
-        Source. Mỗi `span` có hiệu ứng chuyển đổi khi hover],
-    ),
-    column(
-      [Chuyển đổi giao diện],
-      [Dropdown Button],
-      [Bộ chuyển đổi chủ đề (Sáng/Tối/Hệ thống) sử dụng thành phần
-        `ModeToggle`],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện landing page],
-)
+== Soạn thảo ghi chú
 
-== Màn hình đăng nhập
+#par(first-line-indent: 0pt)[
+  Màn hình soạn thảo gồm tiêu đề, nội dung và thanh công cụ. Thanh công cụ hiển
+  thị trạng thái kết nối, cộng tác viên và số từ trong phần nội dung; số từ được
+  tính tại trình duyệt, kể cả thay đổi chưa commit. Người dùng có thể mở lịch sử
+  phiên bản, đồ thị và danh sách liên kết của ghi chú.
+]
+
+#ui-figure("../assets/ui/note.png", [Giao diện soạn thảo ghi chú])
+
+Hộp thoại liên kết phân biệt các ghi chú được ghi chú hiện tại tham chiếu và các
+ghi chú tham chiếu đến nó.
+
+#ui-figure("../assets/ui/note-link-modal.png", [Danh sách liên kết ghi chú])
+
+Hộp thoại lịch sử cho phép chọn một phiên bản để xem nội dung và áp dụng lại
+phiên bản đó. Hai hình hộp thoại sử dụng ảnh giao diện trước đây để minh họa.
+
+#ui-figure("../assets/ui/revision-modal.png", [Lịch sử phiên bản ghi chú])
+
+== Đồ thị tri thức
+
+#par(first-line-indent: 0pt)[
+  Đồ thị không gian làm việc biểu diễn các ghi chú và liên kết giữa chúng. Bảng
+  cài đặt cho phép điều chỉnh lực đẩy, lực hướng tâm, khoảng cách liên kết và
+  cách hiển thị.
+]
+
+#ui-figure("../assets/ui/workspace-graph.png", [Đồ thị không gian làm việc])
+
+Đồ thị ghi chú tập trung vào một ghi chú và các kết nối xung quanh. Trường độ
+sâu trong bảng cài đặt giới hạn phạm vi các nút được hiển thị.
+
+#ui-figure("../assets/ui/note-graph.png", [Đồ thị của một ghi chú])
+
+== Trợ lý không gian làm việc
+
+#par(first-line-indent: 0pt)[
+  Giao diện trợ lý gồm danh sách hội thoại, vùng trao đổi và ô nhập yêu cầu. Khi
+  trợ lý đề xuất sửa ghi chú, nội dung được mở ở vùng bên cạnh để người dùng xem
+  xét và chọn chấp nhận hoặc loại bỏ thay đổi. Commit là thao tác riêng sau khi
+  chấp nhận, không đồng nhất với việc duyệt chỉnh sửa.
+]
 
 #ui-figure(
-  "../assets/ui/sign-in-page.png",
-  [Giao diện màn hình đăng nhập],
+  "../assets/ui/assistant-edit-review.png",
+  [Xem xét chỉnh sửa do trợ lý đề xuất],
 )
 
-#ui-table-figure(
-  ui-table(
-    column(
-      [Logo ứng dụng],
-      [Icon + Text],
-      [Biểu tượng `Icons.Logo` nhỏ với chữ "Notopia", căn giữa phía trên. ],
-    ),
-    column(
-      [Thẻ đăng nhập],
-      [Card],
-      [`Card` từ Shadcn chứa form đăng nhập. Được tạo kiểu với nền `bg-muted`],
-    ),
-    column(
-      [Tiêu đề thẻ],
-      [Text (CardTitle)],
-      ["Welcome back" -- tiêu đề căn giữa],
-    ),
-    column(
-      [Mô tả thẻ],
-      [Text (CardDescription)],
-      ["Login with your Authentik" -- phụ đề],
-    ),
-    column(
-      [Nút đăng nhập Authentik],
-      [Button],
-      [Nút outline chiều rộng đầy đủ với SVG logo Authentik. Kích hoạt qua
-        provider Authentik],
-    ),
-    column(
-      [Điều khoản và Quyền riêng tư],
-      [Text],
-      [Văn bản miễn trừ nhỏ với liên kết đến Điều khoản Dịch vụ và Chính sách
-        Quyền riêng tư],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình đăng nhập],
-)
-
-== Màn hình chọn không gian làm việc
+Với yêu cầu di chuyển ghi chú, cây hiển thị vị trí hiện tại và vị trí đích dự
+kiến cùng các nút xác nhận hoặc từ chối. Hình minh họa trạng thái xem trước khi
+thao tác còn đang xử lý, không phải kết quả di chuyển đã hoàn tất.
 
 #ui-figure(
-  "../assets/ui/workspace-switcher-page.png",
-  [Giao diện màn hình chọn không gian làm việc],
+  "../assets/ui/assistant-move-preview.png",
+  [Xem trước thao tác di chuyển ghi chú],
 )
 
-#ui-table-figure(
-  ui-table(
-    column(
-      [Tiêu đề trang],
-      [Text (h1)],
-      [Tiêu đề "Workspaces" ở đầu màn hình],
-    ),
-    column(
-      [Phụ đề trang],
-      [Text (p)],
-      [Mô tả "Select or manage your active workspaces"],
-    ),
-    column(
-      [Nút không gian làm việc mới],
-      [Button],
-      [Nút chính với biểu tượng `Plus` để kích hoạt form tạo nội tuyến],
-    ),
-    column(
-      [Nhóm radio không gian làm việc],
-      [Radio Group],
-      [`RadioGroup` từ Shadcn liệt kê tất cả không gian làm việc của người dùng
-        dưới dạng thẻ có thể chọn],
-    ),
-    column(
-      [Thẻ không gian làm việc],
-      [Card],
-      [`Card` có thể chọn cho từng không gian làm việc với biểu tượng vai trò,
-        tên, slug, huy hiệu và menu hành động],
-    ),
-    column(
-      [Biểu tượng vai trò],
-      [Icon],
-      [Biểu tượng `Shield` cho vai trò chủ sở hữu/người xem, `User` cho vai trò
-        biên tập viên],
-    ),
-    column(
-      [Tên không gian làm việc],
-      [Text (span)],
-      [Tên hiển thị của không gian làm việc với `Badge` vai trò
-        (Owner/Editor/Viewer)],
-    ),
-    column(
-      [Slug không gian làm việc],
-      [Text],
-      [Văn bản `/{slug}` với màu chữ muted],
-    ),
-    column(
-      [Menu hành động không gian làm việc],
-      [Dropdown Menu],
-      [`DropdownMenu` ba chấm với các tùy chọn "Edit Details" và (không phải chủ
-        sở hữu) "Leave Workspace"],
-    ),
-    column(
-      [Form chỉnh sửa nội tuyến],
-      [Form],
-      [Chế độ chỉnh sửa hiển thị các trường `Input` cho tên, slug và `Select`
-        vai trò với các nút Save/Cancel],
-    ),
-    column(
-      [Form tạo không gian làm việc mới],
-      [Card/Form],
-      [Thẻ tạo nội tuyến với các trường nhập tên, slug, bộ chọn vai trò và các
-        nút Create/Cancel],
-    ),
-    column(
-      [Thẻ trạng thái rỗng],
-      [Card],
-      [Hiển thị khi không có không gian làm việc nào. Chứa biểu tượng
-        `Briefcase`, thông báo và nút "Create Workspace"],
-    ),
-    column(
-      [Trạng thái tải],
-      [Spinner],
-      [`Spinner` hiển thị trong khi đang tải danh sách không gian làm việc],
-    ),
-    column(
-      [Trạng thái lỗi],
-      [QueryErrorFallback],
-      [Thông báo lỗi với nút thử lại khi tải không gian làm việc thất bại],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình chọn không gian làm việc],
-)
+== Cài đặt không gian làm việc
 
-== Màn hình tổng quan không gian làm việc
+#par(first-line-indent: 0pt)[
+  Trang cài đặt chung có trường đổi tên không gian làm việc, lựa chọn giao diện
+  sáng, tối hoặc theo hệ thống, chức năng xuất dữ liệu và trường đường dẫn thư
+  mục mẫu. Thư mục mẫu dùng đường dẫn tương đối trong không gian làm việc; các
+  ghi chú trực tiếp trong thư mục được chọn có thể dùng làm mẫu. Khi chèn, hệ
+  thống sao chép nội dung của phiên bản mới nhất đã commit, không tạo liên kết
+  thường trực đến ghi chú nguồn.
+]
 
 #ui-figure(
-  "../assets/ui/workspace-page.png",
-  [Giao diện bố cục không gian làm việc],
+  "../assets/ui/settings-general.png",
+  [Cài đặt chung của không gian làm việc],
 )
 
-#ui-table-figure(
-  ui-table(
-    column(
-      [Wrapper nội dung không gian làm việc],
-      [Layout Wrapper],
-      [Cung cấp `MeilisearchProvider`, `WorkspaceEventsProvider` và gắn
-        `NoteSearchModal` toàn cục],
-    ),
-    column(
-      [Sidebar Provider],
-      [Sidebar Provider],
-      [`SidebarProvider` từ Shadcn với `defaultOpen={true}`],
-    ),
-    column(
-      [Nút kích hoạt Sidebar],
-      [Icon Button],
-      [Nút menu hamburger (`SidebarTrigger`) để chuyển đổi thu gọn sidebar],
-    ),
-    column(
-      [Chuyển đổi giao diện],
-      [Dropdown Button],
-      [`ModeToggle` được đặt ở phía bên phải của thanh header],
-    ),
-    column(
-      [Sidebar không gian làm việc],
-      [Sidebar],
-      [Sidebar điều hướng chính với bộ chuyển đổi không gian làm việc, dạng cây,
-        liên kết dự án, thành viên và menu người dùng],
-    ),
-    column(
-      [Modal tìm kiếm ghi chú],
-      [Modal (Command)],
-      [`NoteSearchModal` toàn cục (Ctrl/Cmd+K) được gắn trong
-        `WorkspaceContentWrapper`],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần bố cục không gian làm việc],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Dropdown chuyển đổi không gian làm việc],
-      [Dropdown Menu],
-      [Dropdown tiêu đề liệt kê tất cả không gian làm việc với tùy chọn "Add
-        workspace"],
-    ),
-    column(
-      [Dạng cây],
-      [Tree Navigation],
-      [Thành phần `TreeView` hiển thị phân cấp thư mục/ghi chú với tìm kiếm,
-        tạo, đổi tên, kéo-thả, menu ngữ cảnh],
-    ),
-    column(
-      [Nhóm dự án],
-      [Sidebar Group],
-      [Nhóm điều hướng với liên kết "Settings" và "Graph", mỗi liên kết có menu
-        hành động ngữ cảnh (View/Share/Delete)],
-    ),
-    column(
-      [Nút thành viên],
-      [Button],
-      [Mở `WorkspaceMembersModal` để quản lý thành viên],
-    ),
-    column(
-      [Dropdown đại diện người dùng],
-      [Dropdown Menu],
-      [Vùng chân trang hiển thị ảnh đại diện, tên, email. Chứa: Upgrade to Pro,
-        Account, Billing, Notifications, Log out],
-    ),
-    column(
-      [Dialog tạo không gian làm việc],
-      [Dialog],
-      [Form modal với các trường tên, slug, vai trò để tạo không gian làm việc
-        mới],
-    ),
-    column(
-      [Thanh Sidebar],
-      [Rail],
-      [Tay cầm sidebar có thể thu gọn],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần con của Sidebar không gian làm việc],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Tiêu đề chào mừng],
-      [Text (h1)],
-      ["Welcome to {workspaceName}" với tên không gian làm việc được tô màu
-        chính],
-    ),
-    column(
-      [Phụ đề chào mừng],
-      [Text (p)],
-      ["You're all set! Let's make the most of your workspace"],
-    ),
-    column(
-      [Lưới thẻ hành động nhanh],
-      [Card Grid],
-      [Lưới 2x2 các thẻ hành động nhanh với biểu tượng, tiêu đề, mô tả và nút
-        CTA],
-    ),
-    column(
-      [Thẻ tạo ghi chú],
-      [Card],
-      [Hành động nhanh với biểu tượng `FileText` ],
-    ),
-    column(
-      [Thẻ mời thành viên nhóm],
-      [Card],
-      [Hành động nhanh với biểu tượng `Users` ],
-    ),
-    column(
-      [Thẻ khám phá tính năng],
-      [Card],
-      [Hành động nhanh với biểu tượng `Zap` ],
-    ),
-    column(
-      [Thẻ cài đặt không gian làm việc],
-      [Card],
-      [Hành động nhanh với biểu tượng `Settings` ],
-    ),
-    column(
-      [Thẻ thông tin không gian làm việc],
-      [Card],
-      [Hiển thị Tên, Slug và ID không gian làm việc trong lưới 3 cột],
-    ),
-    column(
-      [Thẻ mẹo bắt đầu],
-      [Card],
-      [Danh sách gạch đầu dòng các mẹo: tạo ghi chú đầu tiên, mời thành viên, sử
-        dụng sidebar, tùy chỉnh cài đặt],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình tổng quan không gian làm
-    việc],
-)
-
-== Màn hình soạn thảo ghi chú
+Mục gói dịch vụ và thanh toán hiển thị gói hiện tại, trạng thái, các gói để so
+sánh và lựa chọn chu kỳ thanh toán. Nút quản lý thanh toán được hiển thị tùy
+theo trạng thái và quyền của người dùng; các mức giá và quyền lợi trong hình chỉ
+minh họa cấu hình tại thời điểm chụp.
 
 #ui-figure(
-  "../assets/ui/note-page.png",
-  [Giao diện màn hình soạn thảo ghi chú],
+  "../assets/ui/settings-billing.png",
+  [Giao diện gói dịch vụ và thanh toán],
 )
 
-#ui-table-figure(
-  ui-table(
-    column(
-      [Tiêu đề ghi chú],
-      [Inline Editor],
-      [Thanh tiêu đề có thể chỉnh sửa, cố định với hiệu ứng làm mờ nền. Sử dụng
-        `Input` lưu khi mất tiêu điểm],
-    ),
-    column(
-      [Thanh công cụ soạn thảo],
-      [Toolbar],
-      [Thanh công cụ cố định bên dưới tiêu đề với các nút Revision History,
-        Graph View và Note Links],
-    ),
-    column(
-      [Nút lịch sử phiên bản],
-      [Button],
-      [Mở `RevisionModal` -- kích hoạt duyệt lịch sử phiên bản],
-    ),
-    column(
-      [Nút xem đồ thị],
-      [Icon Button],
-      [Điều hướng đến `/workspace/{workspaceId}/note/{noteId}/graph`],
-    ),
-    column(
-      [Nút liên kết ghi chú],
-      [Icon Button],
-      [Mở `NoteLinksModal` hiển thị các ghi chú liên kết đến/được liên kết bởi
-        ghi chú hiện tại],
-    ),
-    column(
-      [Trình soạn thảo chính],
-      [Editor],
-      [`Editor` -- trình soạn thảo BlockNote với YJS awareness, cộng tác và xử
-        lý vai trò người xem],
-    ),
-    column(
-      [Mục lục],
-      [Floating Overlay],
-      [Lớp phủ nổi bên phải hiển thị thanh tiến trình cuộn và điều hướng tiêu đề
-        popover],
-    ),
-    column(
-      [Nút lưu nổi],
-      [Button],
-      [Nút cố định dưới-giữa màn hình; chỉ xuất hiện khi note đó có sự thay đổi.
-        Hiển thị `Spinner` khi đang lưu],
-    ),
-    column(
-      [Thanh trạng thái soạn thảo],
-      [Status Bar],
-      [Hiển thị huy hiệu kết nối (Connected/Connecting/Offline), biểu tượng
-        trạng thái đồng bộ và ảnh đại diện cộng tác viên],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình soạn thảo ghi chú],
-)
+== Thùng rác
 
-== Màn hình đồ thị không gian làm việc
+#par(first-line-indent: 0pt)[
+  Thùng rác liệt kê ghi chú và thư mục đã xóa, kèm tên, loại và thời điểm xóa.
+  Người dùng có thể chọn các mục để khôi phục hoặc xóa, sử dụng menu thao tác
+  từng dòng hay làm trống thùng rác theo quyền được cấp.
+]
 
-#ui-figure(
-  "../assets/ui/graph-page.png",
-  [Giao diện màn hình đồ thị không gian làm việc],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Thành phần đồ thị],
-      [Visualization],
-      [Đồ thị dạng lực (force-directed) dựa trên D3 hiển thị các nút và liên kết
-        không gian làm việc
-      ],
-    ),
-    column(
-      [Dialog cài đặt đồ thị],
-      [Overlay Panel],
-      [Bảng điều khiển có thể thu gọn ở góc trên bên phải để cấu hình cài đặt đồ
-        thị],
-    ),
-    column(
-      [Trạng thái tải],
-      [Spinner],
-      [`Spinner` căn giữa trong khi dữ liệu đồ thị đang được tải],
-    ),
-    column(
-      [Trạng thái lỗi],
-      [QueryErrorFallback],
-      [Thông báo lỗi với nút thử lại khi tải đồ thị thất bại],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình đồ thị không gian làm
-    việc],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Tiêu đề cài đặt],
-      [Text + Buttons],
-      [Tiêu đề "Graph Settings (Global)" với các nút thu gọn và đóng],
-    ),
-    column(
-      [Phần cấu hình lực],
-      [Section],
-      [Thanh trượt cho Repel Force (0-1), Center Force (0-1), Link Distance
-        (10-100)],
-    ),
-    column(
-      [Phần cấu hình hiển thị],
-      [Section],
-      [Thanh trượt cho Scale (0.5-2), Font Size (0.3-1), Opacity Scale (0-2)],
-    ),
-    column(
-      [Phần tương tác],
-      [Section],
-      [Hộp kiểm cho Drag, Zoom, Focus on Hover, Enable Radial Layout, Show Tags,
-        Show Orphans Only
-      ],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần con của Dialog cài đặt đồ thị (toàn cục)],
-)
-
-== Màn hình đồ thị ghi chú
-
-#ui-figure(
-  "../assets/ui/note-graph-page.png",
-  [Giao diện màn hình đồ thị ghi chú],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Thành phần đồ thị],
-      [Visualization],
-      [Đồ thị dạng lực dựa trên D3 tập trung vào một ghi chú cụ thể với các kết
-        nối giới hạn độ sâu],
-    ),
-    column(
-      [Dialog cài đặt đồ thị],
-      [Overlay Panel],
-      [Bảng cài đặt góc trên bên phải với tiêu đề "Graph Settings (Local)". Bao
-        gồm thanh trượt Depth],
-    ),
-    column(
-      [Trạng thái tải],
-      [Spinner],
-      [`Spinner` căn giữa trong khi dữ liệu đồ thị đang được tải],
-    ),
-    column(
-      [Trạng thái lỗi],
-      [QueryErrorFallback],
-      [Thông báo lỗi với nút thử lại khi tải đồ thị thất bại],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình đồ thị ghi chú],
-)
-
-== Màn hình cài đặt không gian làm việc
-
-#ui-figure(
-  "../assets/ui/general-setting-page.png",
-  [Giao diện màn hình cài đặt không gian làm việc],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Tiêu đề trang],
-      [Text (h2)],
-      [Tiêu đề "Workspace Settings"],
-    ),
-    column(
-      [Mô tả trang],
-      [Text (p)],
-      ["Manage your workspace details, members, and preferences"],
-    ),
-    column(
-      [Đường phân cách],
-      [Separator],
-      [`Separator` từ Shadcn bên dưới vùng tiêu đề],
-    ),
-    column(
-      [Sidebar cài đặt],
-      [Sidebar Nav],
-      [Điều hướng dọc/ngang với các liên kết: General, Members, Billing,
-        Integrations, Advanced],
-    ),
-    column(
-      [Trường nhập tên không gian làm việc],
-      [Input],
-      [Trường nhập văn bản có nhãn để đổi tên không gian làm việc],
-    ),
-    column(
-      [Mô tả trường nhập],
-      [Text],
-      ["This is the name that will be displayed on your workspace dashboard and
-        invitations"],
-    ),
-    column(
-      [Nút cập nhật không gian làm việc],
-      [Button],
-      [Kích hoạt `AlertDialog` xác nhận trước khi thực hiện mutation đổi tên],
-    ),
-    column(
-      [Dialog xác nhận],
-      [AlertDialog],
-      [Xác nhận "Rename Workspace" với các hành động Cancel/Confirm],
-    ),
-    column(
-      [Phần thùng rác],
-      [Section],
-      [Tiêu đề "Recycle Bin" với mô tả về thời gian lưu trữ 30 ngày],
-    ),
-    column(
-      [Liên kết xem thùng rác],
-      [Button/Link],
-      [Nút biểu tượng `Trash2` liên kết đến `/workspace/{workspaceId}/trash`],
-    ),
-    column(
-      [Trạng thái tải],
-      [Spinner],
-      [`Spinner` hiển thị trong khi dữ liệu không gian làm việc đang tải],
-    ),
-    column(
-      [Trạng thái lỗi],
-      [QueryErrorFallback],
-      [Thông báo lỗi với nút thử lại khi tải cài đặt thất bại],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình cài đặt không gian làm
-    việc],
-)
-
-== Màn hình thùng rác
-
-#ui-figure(
-  "../assets/ui/trash-page.png",
-  [Giao diện màn hình thùng rác],
-)
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Nhóm nút hành động hàng loạt],
-      [Button Group],
-      [Các nút góc trên bên phải: "Delete Permanently / Empty Trash" và "Restore
-        Selected"],
-    ),
-    column(
-      [Nút xóa vĩnh viễn],
-      [Button],
-      [Nút hủy diệt; nhãn thay đổi theo ngữ cảnh dựa trên trạng thái chọn],
-    ),
-    column(
-      [Nút khôi phục đã chọn],
-      [Button],
-      [Xuất hiện khi có mục được chọn; khôi phục các mục đã đánh dấu],
-    ),
-    column(
-      [Bảng dữ liệu],
-      [Table],
-      [`Table` từ Shadcn với các cột: Checkbox, Name, Type, Deleted Date,
-        Actions],
-    ),
-    column(
-      [Hộp kiểm chọn tất cả],
-      [Checkbox],
-      [Hộp kiểm tiêu đề để chuyển đổi tất cả mục],
-    ),
-    column(
-      [Ô tên mục],
-      [Cell],
-      [Hiển thị biểu tượng mục (Folder/FileText) + tên văn bản],
-    ),
-    column(
-      [Ô loại],
-      [Cell],
-      [Hiển thị văn bản "Folder" hoặc "Note"],
-    ),
-    column(
-      [Ô ngày xóa],
-      [Cell],
-      [Ngày xóa đã định dạng (ví dụ: "Jan 15, 2024, 3:45 PM")],
-    ),
-    column(
-      [Menu hành động hàng],
-      [Dropdown Menu],
-      [Menu ba chấm mỗi hàng với các tùy chọn "Restore" và "Delete
-        Permanently"],
-    ),
-    column(
-      [Trạng thái rỗng],
-      [State],
-      [Hiển thị khi không có mục nào trong thùng rác (thông báo được xử lý bởi
-        số hàng của bảng)],
-    ),
-    column(
-      [Trạng thái tải],
-      [Spinner],
-      [`Spinner` căn giữa trong khi dữ liệu thùng rác đang tải],
-    ),
-    column(
-      [Trạng thái lỗi],
-      [QueryErrorFallback],
-      [Thông báo lỗi với nút thử lại khi tải thùng rác thất bại],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình thùng rác],
-)
-
-== Màn hình lỗi / 404
-
-#ui-table-figure(
-  ui-table(
-    column(
-      [Mã lỗi],
-      [Text (span)],
-      [Nhãn "404" hiển thị phía trên tiêu đề],
-    ),
-    column(
-      [Tiêu đề lỗi],
-      [Text (h1)],
-      [Tiêu đề "Something Went Wrong"],
-    ),
-    column(
-      [Mô tả lỗi],
-      [Text (p)],
-      ["Oops! Something went wrong on our end"],
-    ),
-    column(
-      [Nút quay về trang chủ],
-      [Button],
-      [Nút biểu tượng `ArrowLeft` với văn bản "Go Back Home", liên kết đến `/`],
-    ),
-  ),
-  caption: [Bảng mô tả thành phần giao diện màn hình lỗi],
-)
+#ui-figure("../assets/ui/settings-trash.png", [Giao diện thùng rác])

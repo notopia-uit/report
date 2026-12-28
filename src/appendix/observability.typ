@@ -1,10 +1,11 @@
 == Observability <appendix-observability>
 
-=== Log xem từ Grafana <appendix-observability-grafana-log>
+=== Theo dõi trạng thái dịch vụ trên Grafana <appendix-observability-grafana-service-health>
 
-@fig-grafana-log dưới đây thể hiện log từ hệ thống được xem qua Grafana.
+Bảng điều khiển Grafana hiển thị trạng thái các dịch vụ, mức sử dụng CPU và bộ
+nhớ.
 
 #figure(
-  image("../assets/images/grafana-observation-log.png"),
-  caption: [Log xem từ Grafana],
-) <fig-grafana-log>
+  image("../assets/images/grafana-service-health.png"),
+  caption: [Theo dõi trạng thái dịch vụ trên Grafana],
+) <fig-grafana-service-health>

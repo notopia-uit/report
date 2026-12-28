@@ -1,11 +1,12 @@
 == Mô hình Casbin trong hệ thống <casbin-model-in-system>
 
-Casbin hỗ trợ biểu diễn nhiều mô hình kiểm soát truy cập khác nhau, chi tiết xem
-tại @general-for-casbin. Trong đó, hệ thống tập trung sử dụng mô hình RBAC để
-quản lý quyền truy cập dựa trên vai trò _(role)_ của người dùng, trong mỗi không
-gian làm việc. Đối với Casbin, workspace được xem như một domain.
+Hệ thống sử dụng Casbin với mô hình RBAC để quản lý quyền truy cập dựa trên vai
+trò _(role)_ của người dùng trong từng không gian làm việc. Đối với Casbin,
+workspace được xem như một domain.
 
 === Mô hình Casbin trong hệ thống
+
+Mô hình sau xác định cấu trúc yêu cầu, chính sách và điều kiện so khớp.
 
 #figure(
   [
@@ -51,6 +52,9 @@ Trong đó, các phần được định nghĩa như sau:
 
 === Chính sách Casbin trong hệ thống
 
+Ma trận chính sách sau được khởi tạo cho các vai trò; việc gán vai trò cho người
+dùng được quản lý riêng theo từng không gian làm việc.
+
 #figure(
   [
     ```csv
@@ -58,16 +62,20 @@ Trong đó, các phần được định nghĩa như sau:
     p, owner, workspace, read
     p, owner, workspace, edit
     p, owner, workspace, delete
+    p, owner, workspace, billing_read
+    p, owner, workspace, billing_manage
     p, owner, workspace_item, read
     p, owner, workspace_item, write
     p, owner, workspace_item, delete
     # editor
     p, editor, workspace, read
+    p, editor, workspace, billing_read
     p, editor, workspace_item, read
     p, editor, workspace_item, write
     p, editor, workspace_item, delete
     # viewer
     p, viewer, workspace, read
+    p, viewer, workspace, billing_read
     p, viewer, workspace_item, read
     # object hierarchy
     g2, note, workspace_item
@@ -82,8 +90,10 @@ Trong đó, các chính sách được định nghĩa như sau:
   mục trong không gian làm việc
 - Vai trò `editor` có quyền đọc trên không gian làm việc và quyền đọc, chỉnh sửa
   và xóa trên các mục trong không gian làm việc
-- Vai trò `viewer` chỉ có quyền đọc trên không gian làm việc và các mục trong
-  không gian làm việc
+- Vai trò `viewer` có quyền đọc trên không gian làm việc và các mục trong không
+  gian làm việc
+- Cả ba vai trò có quyền xem thông tin billing; chỉ `owner` có quyền quản lý
+  billing
 - Các đối tượng `note` và `folder` được xác định là các mục trong không gian làm
   việc thông qua mối quan hệ g2
 

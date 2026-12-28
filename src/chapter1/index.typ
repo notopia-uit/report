@@ -159,10 +159,10 @@ quan hệ. Trong đó:
   Phương pháp phát triển API
 ]
 
-Thiết kế API theo chuẩn RESTful, sử dụng OpenAPI 3.0 để mô tả API giữa Web App
-và API service, Protocol Buffers 3 cho giao tiếp giữa các service nội bộ. Áp
-dụng hướng tiếp cận "Contract First", đảm bảo tính nhất quán từ giai đoạn thiết
-kế đến triển khai.
+Thiết kế API theo chuẩn RESTful, sử dụng OpenAPI 3.1.2 @openapi_spec_312 để mô
+tả API giữa ứng dụng web và các dịch vụ, Protocol Buffers 3 cho giao tiếp nội
+bộ. Áp dụng hướng tiếp cận "Contract First", đảm bảo tính nhất quán từ giai đoạn
+thiết kế đến triển khai.
 
 Nhờ đặc tả này, có thể tự động sinh mã nguồn client và server, giảm lỗi và tăng
 tốc phát triển.
@@ -240,6 +240,14 @@ xóa) với nhiều cấp độ quyền, đảm bảo an toàn và kiểm soát 
 Ghi chú có thể xóa tạm thời (vào thùng rác) hoặc xóa vĩnh viễn. Người dùng có
 thể khôi phục ghi chú đã xóa tạm thời, tránh mất dữ liệu.
 
+#heading(level: 4, numbering: none)[
+  Trợ lý AI và gói dịch vụ
+]
+
+Người dùng có thể sử dụng trợ lý trong không gian làm việc, xem xét các thao tác
+và đề xuất chỉnh sửa trước khi xác nhận. Hệ thống cũng cung cấp giao diện xem
+gói dịch vụ và tích hợp thanh toán trong môi trường thử nghiệm.
+
 == Công nghệ sử dụng
 
 Notopia ứng dụng bộ công nghệ được lựa chọn kỹ lưỡng, đảm bảo mở rộng, hiệu suất
@@ -251,7 +259,7 @@ cao và bảo trì dài hạn.
 
 - Framework: Next.js (React), cung cấp server-side rendering và tối ưu hiệu
   suất.
-- State Management: Redux Toolkit với DevTools và middleware mạnh mẽ.
+- Quản lý dữ liệu truy vấn phía giao diện với TanStack Query.
 - Styling: TailwindCSS, PostCSS và ShadcnUI.
 - Editor Content: BlockNote (block-based, trên Tiptap) với tùy chỉnh cao.
 
@@ -266,6 +274,9 @@ cao và bảo trì dài hạn.
   tạp.
 - `authorization` service: Go với Casbin (RBAC) cho quản lý quyền linh hoạt.
 - `search-worker`: NestJS lắng nghe thay đổi dữ liệu và đồng bộ với Meilisearch.
+- `ai`: NestJS cung cấp trợ lý không gian làm việc và AI trong trình soạn thảo.
+- `billing`: Go quản lý gói dịch vụ, quyền lợi và tích hợp Stripe ở môi trường
+  thử nghiệm.
 - Search Service _(Meilisearch)_: Search engine mã nguồn mở (Rust), tìm kiếm
   toàn văn nhanh và dễ triển khai.
 
@@ -291,7 +302,7 @@ cao và bảo trì dài hạn.
   Giao tiếp API
 ]
 
-- REST API: Thiết kế theo OpenAPI 3.0 cho giao tiếp frontend-backend.
+- REST API: Thiết kế theo OpenAPI 3.1.2 cho giao tiếp giữa giao diện và dịch vụ.
 - gRPC: Framework RPC sử dụng Protocol Buffers, cung cấp hiệu suất cao cho giao
   tiếp giữa các dịch vụ nội bộ.
 

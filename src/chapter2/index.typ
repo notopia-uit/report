@@ -1,5 +1,7 @@
 = Cơ sở lý thuyết <theory-basis>
 
+Chương này giới thiệu các công nghệ nền tảng được sử dụng để xây dựng hệ thống.
+
 #include "go.typ"
 
 #include "typescript.typ"
@@ -26,13 +28,13 @@
 
 #include "blocknote.typ"
 
-#include "openapi.typ"
+// #include "openapi.typ"
 
 // #include "grpc.typ"
 
 // #include "traefik.typ"
 
-#include "casbin.typ"
+// #include "casbin.typ"
 
 // #include "meilisearch.typ"
 

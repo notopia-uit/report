@@ -1,0 +1,78 @@
+vars: {
+  d2-config: {
+    layout-engine: elk
+    theme-overrides: {
+      N1: "#4c4f69"
+      N2: "#5c5f77"
+      N4: "#acb0be"
+      N5: "#ccd0da"
+      N7: "#eff1f5"
+      B1: "#4c4f69"
+      B2: "#6c6f85"
+      B3: "#bcc0cc"
+      B4: "#ccd0da"
+      B5: "#dce0e8"
+      B6: "#eff1f5"
+      AA4: "#1e66f5"
+      AA5: "#7287fd"
+      AB4: "#8839ef"
+      AB5: "#dc8a78"
+    }
+  }
+}
+
+
+direction: right
+plans: {shape: sql-table
+tier: plan_tier {constraint: primary-key}
+features: jsonb
+limits: jsonb
+}
+billing_policy: {shape: sql-table
+id: smallint {constraint: primary-key}
+past_due_grace_days: integer
+lifetime_refund_window_days: integer
+portal_configuration_id: text
+updated_at: timestamptz
+}
+prices: {shape: sql-table
+id: uuid {constraint: primary-key}
+plan: plan_tier
+billing_interval: enum
+amount: bigint
+currency: text
+}
+billing_accounts: {shape: sql-table
+workspace_id: uuid {constraint: primary-key}
+provider_customer_id: text
+payer_id: text
+}
+subscriptions: {shape: sql-table
+id: uuid {constraint: primary-key}
+workspace_id: uuid {constraint: foreign-key}
+price_id: uuid {constraint: foreign-key}
+plan: plan_tier
+status: enum
+}
+refunds: {shape: sql-table
+id: uuid {constraint: primary-key}
+subscription_id: uuid {constraint: foreign-key}
+amount: bigint
+status: enum
+}
+processed_provider_events: {shape: sql-table
+event_id: text {constraint: primary-key}
+event_type: text
+received_at: timestamptz
+}
+outbox_messages: {shape: sql-table
+offset: serial {constraint: primary-key}
+uuid: varchar(36)
+payload: json
+metadata: json
+acked: boolean
+created_at: timestamptz
+}
+subscriptions.workspace_id -> billing_accounts.workspace_id
+subscriptions.price_id -> prices.id
+refunds.subscription_id -> subscriptions.id

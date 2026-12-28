@@ -1,0 +1,52 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant W as Giao diện
+    participant B as Dịch vụ billing
+    participant A as Authorization
+    participant S as Stripe sandbox
+    participant DB as PostgreSQL / outbox
+
+    U->>W: Mở trang thanh toán
+    W->>B: Yêu cầu thông tin gói và quyền lợi
+    B->>A: Kiểm tra quyền đọc thanh toán
+    B-->>W: Trả trạng thái và quyền lợi
+    U->>W: Chọn gói và kỳ thanh toán
+    W->>B: Yêu cầu tạo phiên checkout
+    B->>A: Kiểm tra quyền quản lý thanh toán
+    B->>DB: Kiểm tra giá và đăng ký hiện có
+    alt Thiếu quyền hoặc không đủ điều kiện
+        B-->>W: Từ chối tạo phiên
+    else Đủ điều kiện
+        opt Chưa có tài khoản thanh toán
+            B->>S: Tạo khách hàng
+            B->>DB: Lưu tài khoản thanh toán
+        end
+        B->>S: Tạo phiên Checkout
+        S-->>B: Địa chỉ Checkout
+        B-->>W: Trả địa chỉ Checkout
+        W->>S: Chuyển người dùng đến Checkout
+        U->>S: Hoàn tất hoặc hủy thanh toán
+        S-->>W: Chuyển về giao diện
+        Note over S,W: Chuyển hướng không chứng minh thanh toán thành công
+        opt Stripe gửi sự kiện được hỗ trợ
+            S->>B: Gửi webhook
+            B->>B: Xác thực chữ ký và kiểm tra sự kiện
+            B->>S: Lấy trạng thái hiện tại
+            B->>DB: Ghi nhận sự kiện, cập nhật đăng ký và lưu outbox trong giao dịch
+        end
+        W->>B: Xem lại trạng thái và quyền lợi
+        B-->>W: Trả dữ liệu billing hiện tại
+    end
+    opt Quản lý đăng ký hiện có
+        U->>W: Mở cổng quản lý
+        W->>B: Yêu cầu phiên Customer Portal
+        B->>A: Kiểm tra quyền quản lý thanh toán
+        B->>S: Tạo phiên Customer Portal
+        B-->>W: Trả địa chỉ cổng quản lý
+        Note over S,B: Thay đổi được đồng bộ qua webhook
+    end

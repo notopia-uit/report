@@ -1,11 +1,9 @@
 == Mô hình BlockNote tuỳ chỉnh trong hệ thống <blocknote-model-in-system>
 
-BlockNote bao gồm nhiều schema nhiều schema, có thể xem tại
-@general-for-blocknote. Tuy nhiên, để có thể liên kết các ghi chú với nhau, cũng
-như hỗ trợ liên kết thông qua tag, hệ thống cần tuỳ chỉnh thêm hai config schema
-cho BlockNote, là `reference` và `tag`. Tham khảo từ tài liệu schema tuỳ chỉnh
-của BlockNote @blocknote_custom_schemas_docs, hai config này sẽ được định nghĩa
-như sau.
+BlockNote cho phép mở rộng schema như trình bày tại @general-for-blocknote và
+@blocknote_custom_schemas_docs. Hệ thống bổ sung hai loại nội dung inline
+`reference` và `tag` để biểu diễn liên kết và thẻ trong ghi chú. Schema phía
+client và server đều được mở rộng với hai loại này.
 
 === Mô hình BlockNote Reference tuỳ chỉnh
 
@@ -14,7 +12,7 @@ như sau.
     ```ts
     import { CustomInlineContentConfig } from '@blocknote/core';
 
-    export const BlockNoteReferenceConfig = {
+    export const ReferenceConfig = {
       type: 'reference',
       propSchema: {
         noteId: { default: 'unknown' },
@@ -26,10 +24,8 @@ như sau.
   caption: [Cấu hình schema BlockNote tuỳ chỉnh cho reference],
 )
 
-Một khối reference sẽ chứa một thuộc tính `noteId` để xác định ghi chú mà nó
-đang tham chiếu đến. Khi người dùng chèn một khối reference vào ghi chú, họ sẽ
-có thể chọn một ghi chú khác trong hệ thống để liên kết đến. Điều này cho phép
-tạo ra các mối quan hệ giữa các ghi chú.
+Nội dung inline `reference` chứa `noteId` để xác định ghi chú được tham chiếu.
+Người dùng có thể chọn ghi chú để chèn liên kết vào nội dung.
 
 #figure(
   [
@@ -42,7 +38,7 @@ tạo ra các mối quan hệ giữa các ghi chú.
     }
     ```
   ],
-  caption: [Minh hoạ một khối reference trong BlockNote],
+  caption: [Minh hoạ nội dung inline reference trong BlockNote],
 )
 
 === Mô hình BlockNote Tag tuỳ chỉnh
@@ -50,7 +46,7 @@ tạo ra các mối quan hệ giữa các ghi chú.
 ```ts
 import { CustomInlineContentConfig } from '@blocknote/core';
 
-export const BlockNoteTagConfig = {
+export const TagConfig = {
   type: 'tag',
   propSchema: {
     tag: { default: '' },
@@ -59,8 +55,10 @@ export const BlockNoteTagConfig = {
 } as const satisfies CustomInlineContentConfig;
 ```
 
-Khối tag sẽ chứa một thuộc tính `tag` để lưu trữ tên của tag. Người dùng có thể
-chèn một khối tag vào ghi chú và gán cho nó một tên tag cụ thể.
+Nội dung inline `tag` chứa thuộc tính `tag` để lưu tên thẻ. Người dùng có thể
+chọn hoặc nhập tên thẻ để chèn vào ghi chú. Khi commit tài liệu, dịch vụ
+document duyệt nội dung các khối để trích xuất các thẻ và mã ghi chú được tham
+chiếu.
 
 #figure(
   [
@@ -73,5 +71,5 @@ chèn một khối tag vào ghi chú và gán cho nó một tên tag cụ thể.
     }
     ```
   ],
-  caption: [Minh hoạ một khối tag trong BlockNote],
+  caption: [Minh hoạ nội dung inline tag trong BlockNote],
 )

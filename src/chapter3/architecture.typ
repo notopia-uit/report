@@ -1,14 +1,13 @@
 == Kiến trúc hệ thống
 
-Dự án được chia thành nhiều service khác nhau, bao gồm `note` service,
-`document` service, `authorization` service, `search-worker` worker, và các
-thành phần tái sử dụng từ các dịch vụ sẵn có. Mỗi service có trách nhiệm riêng
-biệt và giao tiếp với nhau thông qua API và message queue để đảm bảo tính
-modular và dễ bảo trì.
+Dự án gồm các dịch vụ `note`, `document`, `authorization`, `billing`, `ai`,
+`search-worker` và các thành phần hạ tầng. Các dịch vụ giao tiếp đồng bộ qua
+gRPC và trao đổi sự kiện qua Redpanda.
 
 === Sơ đồ kiến trúc tổng quan
 
-Dưới đây là sơ đồ kiến trúc tổng quan của hệ thống.
+Sơ đồ trình bày các dịch vụ, thành phần hạ tầng và các phụ thuộc chính trong hệ
+thống, bao gồm cơ sở dữ liệu và các thành phần hỗ trợ của từng dịch vụ.
 
 #figure(
   image("../assets/sync-diagrams/architecture-diagram.svg"),
@@ -35,6 +34,10 @@ Trong đó, các thành phần chính bao gồm:
     [Quản lý metadata và logic liên quan đến không gian làm việc và ghi chú],
 
     [Document Service], [Quản lý nội dung của các ghi chú],
+
+    [AI Service], [Cung cấp trợ lý và chức năng AI trong trình soạn thảo],
+
+    [Billing Service], [Quản lý gói đăng ký và quyền lợi của workspace],
 
     [Authorization Service],
     [Xác định quyền truy cập của người dùng đối với các tài nguyên],
@@ -93,10 +96,10 @@ ghi chú.
 ==== Authorization Service
 
 Authorization Service _(`authorization` service)_, viết bằng Go, sử dụng thư
-viên Casbin _(@general-for-casbin)_ để quản lý quyền truy cập của người dùng đối
-với không gian làm việc và ghi chú. Dịch vụ này cung cấp API để các service khác
-có thể kiểm tra quyền truy cập của người dùng trước khi thực hiện các hành động
-liên quan đến thư mục, ghi chú.
+viên Casbin _(@casbin-model-in-system)_ để quản lý quyền truy cập của người dùng
+đối với không gian làm việc và ghi chú. Dịch vụ này cung cấp API để các service
+khác có thể kiểm tra quyền truy cập của người dùng trước khi thực hiện các hành
+động liên quan đến thư mục, ghi chú.
 
 ==== Identity Provider
 
@@ -181,3 +184,23 @@ kiến trúc của `search-worker` worker.
   image("../assets/sync-diagrams/architecture-search-worker-diagram.svg"),
   caption: [Kiến trúc của `search-worker` worker],
 )
+
+=== Kiến trúc `ai` service
+
+`ai` service được xây dựng bằng NestJS, cung cấp trợ lý workspace và chức năng
+AI trong trình soạn thảo. Dịch vụ kiểm tra quyền và hạn mức qua gRPC, sử dụng
+Meilisearch để đọc nội dung đã commit, và kết nối mô hình qua API tương thích
+OpenAI. PostgreSQL lưu lịch sử phiên, còn Redis lưu hạn mức và trạng thái tiếp
+diễn. Sự kiện xóa workspace kích hoạt việc dọn dữ liệu phiên.
+
+#figure(
+  image("../assets/diagrams/architecture-ai-report.svg"),
+  caption: [Kiến trúc của `ai` service],
+)
+
+=== Kiến trúc `billing` service
+
+`billing` service viết bằng Go, tổ chức theo các tầng domain, application và
+infrastructure. Dịch vụ lưu gói, giá và đăng ký trong PostgreSQL, tích hợp
+Stripe ở môi trường sandbox và cung cấp quyền lợi cho các dịch vụ khác qua gRPC.
+Sự kiện được phát qua transactional outbox.

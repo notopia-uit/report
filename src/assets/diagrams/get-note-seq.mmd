@@ -1,36 +1,39 @@
+---
+config:
+  theme: neutral
+---
 sequenceDiagram
     autonumber
+    actor U as Người dùng
+    participant N as Note service
+    participant A as Authorization
+    participant D as Document / Hocuspocus
+    participant DB as PostgreSQL
+    actor C as Người cộng tác
 
-    actor U as User
-    participant NS as Note Service
-    participant DS as Document Service
-    participant AS as Authorization Service
-    actor SU as Subcribed Users
-
-    U->>+NS: GetNote
-    NS->>NS: Get Note
-    NS->>+AS: HasNotePermission
-    break Authorization Failed
-        AS-->>NS: No Permission
-        NS-->>U: No Permission
-    end
-    AS-->>-NS: Ok
-    NS-->>-U: Note
-    U->>+DS: Hocuspocus Connection
-    DS->>DS: Get Document
-    alt Document does not exists
-        DS->>+NS: CheckNoteExistence
-        NS->>NS: Check Note existence
-        alt Note does not exists
-            NS-->>-DS: Not found
-            DS-->>U: Not found
-        else Note exists
-            DS->>DS: Init document
+    U->>N: Yêu cầu thông tin ghi chú
+    N->>DB: Xác định workspace của ghi chú
+    N->>A: Kiểm tra quyền đọc workspace item
+    alt Không tìm thấy hoặc không có quyền
+        N-->>U: Từ chối yêu cầu
+    else Được phép
+        A-->>N: Cho phép
+        N->>DB: Đọc thông tin ghi chú
+        N-->>U: Trả thông tin ghi chú
+        U->>D: Kết nối WebSocket với token
+        D->>D: Xác thực token
+        D->>N: Lấy ghi chú và workspace theo người dùng
+        D->>A: Lấy quyền đối với workspace item
+        alt Xác thực hoặc kiểm tra quyền thất bại
+            D-->>U: Từ chối kết nối
+        else Được phép đọc
+            D->>DB: Tải trạng thái tài liệu
+            D-->>U: Đồng bộ nội dung (chỉ đọc nếu không có quyền ghi)
+            opt Có quyền ghi
+                U->>D: Chỉnh sửa tài liệu
+                D--)C: Đồng bộ thay đổi qua WebSocket
+                D->>DB: Lưu trạng thái Yjs sau debounce
+                Note over D,DB: Lưu trạng thái khác với commit tạo revision
+            end
         end
-    end
-    DS-->>U: Hocuspocus Connection
-    loop Edit debounce by handled by Hocuspocus
-        U->>DS: Edit Document
-        DS->>DS: Save Document changes
-        DS-->>SU: Broadcast Document changes
     end

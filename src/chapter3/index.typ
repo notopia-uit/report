@@ -25,6 +25,6 @@
 
 #include "casbin.typ"
 
-#include "health.typ"
+// #include "health.typ"
 
 #include "nx-cache.typ"

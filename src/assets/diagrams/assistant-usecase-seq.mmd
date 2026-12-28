@@ -1,0 +1,46 @@
+---
+config:
+  theme: neutral
+---
+sequenceDiagram
+    autonumber
+    actor U as Người dùng
+    participant W as Giao diện
+    participant AI as Dịch vụ AI
+    participant AB as Authorization / Billing
+    participant L as Mô hình ngôn ngữ
+    participant E as Trình soạn thảo cộng tác
+
+    U->>W: Gửi yêu cầu với ngữ cảnh không gian làm việc
+    W->>AI: Gửi yêu cầu trợ lý
+    AI->>AB: Kiểm tra quyền truy cập và quyền lợi AI
+    alt Ngữ cảnh, quyền hoặc quyền lợi không hợp lệ
+        AI-->>W: Từ chối yêu cầu
+    else Hợp lệ
+        AI->>L: Xử lý yêu cầu
+        opt Có yêu cầu công cụ phía máy chủ
+            L-->>AI: Đề xuất nhóm công cụ
+            AI-->>W: Nhóm yêu cầu chờ duyệt
+            W->>U: Hiển thị các yêu cầu
+            U->>W: Duyệt hoặc từ chối nhóm
+            W->>AI: Gửi quyết định
+            AI->>AI: Kiểm tra quyết định khớp tác vụ đang chờ
+            AI->>AB: Kiểm tra lại quyền khi thực thi
+            AI->>L: Tiếp tục với kết quả công cụ được duyệt
+        end
+        opt Đề xuất chỉnh sửa tài liệu
+            AI-->>W: Yêu cầu mở ghi chú để chỉnh sửa
+            W->>E: Mở ghi chú trong trình soạn thảo được cấp quyền
+            E-->>U: Hiển thị đề xuất chỉnh sửa
+            U->>E: Accept hoặc Discard
+            Note over U,E: Commit tạo revision là thao tác riêng
+        end
+        opt Đề xuất di chuyển ghi chú
+            AI-->>W: Đề xuất vị trí di chuyển
+            W-->>U: Hiển thị vị trí dự kiến
+            U->>W: Confirm hoặc Decline
+            Note over U,W: Chỉ thực hiện di chuyển khi xác nhận
+        end
+        AI-->>W: Truyền phản hồi trợ lý
+        W-->>U: Hiển thị phản hồi hoặc kết quả
+    end

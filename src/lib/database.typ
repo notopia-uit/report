@@ -38,7 +38,7 @@
   let columns = cols.pos()
 
   table(
-    columns: (0.8fr, 1fr, 1.5fr, 0.5fr),
+    columns: (auto, auto, 1fr, auto),
     align: left,
     stroke: 0.5pt,
 
