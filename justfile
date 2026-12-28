@@ -1,5 +1,5 @@
 src := "src/main.typ"
-out_name := "DA1_23520161_TranNguyenThaiBinh_23521049_NguyenThaiGiaNguyen_SE121.Q21"
+out_name := "DA2_23520161_TranNguyenThaiBinh_23521049_NguyenThaiGiaNguyen_SE122.Q11"
 
 alias b := build
 alias d := dev
