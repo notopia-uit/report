@@ -22,13 +22,10 @@ Go mang lại nhiều lợi ích trong phát triển backend:
 - Goroutines và Channels xử lý đồng thời với chi phí thấp
 - Single binary, không phụ thuộc thư viện ngoài
 - Cross-compilation cho nhiều nền tảng từ một máy
-- Được dùng trong Kubernetes, Docker, Terraform, Prometheus
 
 === Nhược điểm
 
 Bên cạnh các ưu điểm, Go có một số hạn chế:
 - Error handling dài dòng với `if err != nil`
-- Thiếu Generics trước 1.18, không hỗ trợ generic method. #footnote[Generic
-    proposal đã được phê duyệt, theo @reddit_proposal_generic_methods_go]
 - Không có inheritance, chỉ hỗ trợ composition
 - Cần thời gian để hiểu interfaces và goroutines

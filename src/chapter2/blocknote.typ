@@ -46,5 +46,4 @@ BlockNote mang lại nhiều lợi ích cho phát triển editor:
 
 Bên cạnh các ưu điểm, BlockNote có một số hạn chế:
 
-- Cần thời gian để hiểu kiến trúc block-based và cách tùy chỉnh
-- Một số tính năng yêu cầu trình duyệt hiện đại
+- Không được design để hỗ trợ vim motion
